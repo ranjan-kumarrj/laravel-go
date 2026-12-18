@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tasks</title>
+        <style>
+            body {
+                max-width: 900px;
+                margin: 40px auto;
+                padding: 0 20px;
+                color: #243044;
+                font: 16px system-ui, sans-serif;
+            }
+
+            h1 { margin-bottom: 8px; }
+            .muted { color: #667085; }
+            table { width: 100%; margin: 24px 0; border-collapse: collapse; }
+            th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+            th { background: #f8fafc; }
+            .actions { display: flex; align-items: center; gap: 10px; }
+            .button {
+                display: inline-block;
+                padding: 9px 13px;
+                border: 0;
+                border-radius: 6px;
+                background: #2563eb;
+                color: white;
+                font: inherit;
+                text-decoration: none;
+                cursor: pointer;
+            }
+            .secondary { background: #475569; }
+            .danger { background: #dc2626; }
+            form { display: inline; }
+            a { color: #2563eb; }
+        </style>
+    </head>
+    <body>
+        <h1>Tasks</h1>
+        <p class="muted">Keep track of what needs doing.</p>
+        <p><a class="button" href="/tasks/create">Add New Task</a></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .Tasks}}
+                    <tr>
+                        <td>{{.Title}}</td>
+                        <td>{{if .Done}}Done{{else}}Open{{end}}</td>
+                        <td>
+                            <div class="actions">
+                                <form method="post" action="/tasks/{{.ID}}/toggle">
+                                    <button class="button secondary" type="submit">
+                                        {{if .Done}}Reopen{{else}}Complete{{end}}
+                                    </button>
+                                </form>
+                                <a href="/tasks/{{.ID}}">View</a>
+                                <a href="/tasks/{{.ID}}/edit">Edit</a>
+                                <form method="post" action="/tasks/{{.ID}}/delete">
+                                    <button class="button danger" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {{else}}
+                    <tr>
+                        <td colspan="3" class="muted">No tasks yet. Add one to get started.</td>
+                    </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </body>
+</html>

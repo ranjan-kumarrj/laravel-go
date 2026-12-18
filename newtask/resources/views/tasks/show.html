@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{.Task.Title}}</title>
+        <style>
+            body {
+                max-width: 640px;
+                margin: 40px auto;
+                padding: 0 20px;
+                color: #243044;
+                font: 16px system-ui, sans-serif;
+            }
+            .button {
+                display: inline-block;
+                margin-right: 8px;
+                padding: 10px 15px;
+                border-radius: 6px;
+                background: #2563eb;
+                color: white;
+                text-decoration: none;
+            }
+            a { color: #2563eb; }
+        </style>
+    </head>
+    <body>
+        <h1>{{.Task.Title}}</h1>
+        <p>Status: {{if .Task.Done}}Done{{else}}Open{{end}}</p>
+        <p>
+            <a class="button" href="/tasks/{{.Task.ID}}/edit">Edit task</a>
+            <a href="/tasks">Back to list</a>
+        </p>
+    </body>
+</html>

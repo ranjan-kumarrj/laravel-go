@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Edit task</title>
+        <style>
+            body {
+                max-width: 640px;
+                margin: 40px auto;
+                padding: 0 20px;
+                color: #243044;
+                font: 16px system-ui, sans-serif;
+            }
+            label { display: block; margin: 20px 0 8px; }
+            input[type="text"] {
+                box-sizing: border-box;
+                width: 100%;
+                padding: 11px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                font: inherit;
+            }
+            .button {
+                display: inline-block;
+                margin-top: 18px;
+                padding: 10px 15px;
+                border: 0;
+                border-radius: 6px;
+                background: #2563eb;
+                color: white;
+                font: inherit;
+                cursor: pointer;
+            }
+            a { color: #2563eb; }
+        </style>
+    </head>
+    <body>
+        <h1>Edit task</h1>
+        <form method="post" action="/tasks/{{.Task.ID}}/update">
+            <label for="title">Title</label>
+            <input
+                id="title"
+                type="text"
+                name="title"
+                value="{{.Task.Title}}"
+                maxlength="255"
+                required
+            >
+            <label>
+                <input type="checkbox" name="done" value="true" {{if .Task.Done}}checked{{end}}>
+                Done
+            </label>
+            <button class="button" type="submit">Save changes</button>
+        </form>
+        <p><a href="/tasks">Back to list</a></p>
+    </body>
+</html>
