@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Register</title>
+        <style>
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                padding: 48px 20px;
+                background: #f8fafc;
+                color: #0f172a;
+                font: 15px/1.5 system-ui, -apple-system, sans-serif;
+            }
+            .container { max-width: 440px; margin: 0 auto; }
+            .card {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 32px;
+                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            }
+            h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; }
+            .muted { margin: 0 0 24px; color: #64748b; }
+            .field { margin-bottom: 16px; }
+            label.field-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #334155; }
+            input, select {
+                width: 100%;
+                padding: 10px 14px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font: inherit;
+                background: #ffffff;
+            }
+            input:focus, select:focus {
+                outline: none;
+                border-color: #2563eb;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            }
+            .button {
+                width: 100%;
+                margin-top: 8px;
+                padding: 11px 18px;
+                border: 0;
+                border-radius: 8px;
+                background: #2563eb;
+                color: white;
+                font: inherit;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            .button:hover { background: #1d4ed8; }
+            .footer { margin-top: 20px; text-align: center; font-size: 14px; color: #64748b; }
+            .footer a { color: #2563eb; text-decoration: none; font-weight: 600; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="card">
+                <h1>Create account</h1>
+                <p class="muted">Register as a User or Admin to get started.</p>
+                <form method="post" action="/register">
+                    <div class="field">
+                        <label class="field-label" for="name">Name</label>
+                        <input id="name" type="text" name="name" placeholder="Jane Doe" required autofocus>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="email">Email</label>
+                        <input id="email" type="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="password">Password (min 8 chars)</label>
+                        <input id="password" type="password" name="password" minlength="8" placeholder="••••••••" required>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="role">Role</label>
+                        <select id="role" name="role">
+                            <option value="user">User (tasks require approval)</option>
+                            <option value="admin">Admin (can approve &amp; reject tasks)</option>
+                        </select>
+                    </div>
+                    <button class="button" type="submit">Create account</button>
+                </form>
+                <div class="footer">
+                    Already have an account? <a href="/login">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

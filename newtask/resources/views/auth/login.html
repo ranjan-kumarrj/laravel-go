@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sign in</title>
+        <style>
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                padding: 48px 20px;
+                background: #f8fafc;
+                color: #0f172a;
+                font: 15px/1.5 system-ui, -apple-system, sans-serif;
+            }
+            .container { max-width: 440px; margin: 0 auto; }
+            .card {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 32px;
+                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            }
+            h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; }
+            .muted { margin: 0 0 24px; color: #64748b; }
+            .field { margin-bottom: 16px; }
+            label.field-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #334155; }
+            input[type="email"], input[type="password"] {
+                width: 100%;
+                padding: 10px 14px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font: inherit;
+            }
+            input:focus {
+                outline: none;
+                border-color: #2563eb;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            }
+            .remember {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 20px;
+                font-size: 14px;
+                color: #475569;
+                cursor: pointer;
+            }
+            .button {
+                width: 100%;
+                padding: 11px 18px;
+                border: 0;
+                border-radius: 8px;
+                background: #2563eb;
+                color: white;
+                font: inherit;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            .button:hover { background: #1d4ed8; }
+            .footer { margin-top: 20px; text-align: center; font-size: 14px; color: #64748b; }
+            .footer a { color: #2563eb; text-decoration: none; font-weight: 600; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="card">
+                <h1>Sign in</h1>
+                <p class="muted">Sign in to manage and approve tasks.</p>
+                <form method="post" action="/login">
+                    <div class="field">
+                        <label class="field-label" for="email">Email</label>
+                        <input id="email" type="email" name="email" placeholder="you@example.com" required autofocus>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="password">Password</label>
+                        <input id="password" type="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    <label class="remember">
+                        <input type="checkbox" name="remember" value="true">
+                        <span>Remember me</span>
+                    </label>
+                    <button class="button" type="submit">Sign in</button>
+                </form>
+                <div class="footer">
+                    Don't have an account? <a href="/register">Create one</a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

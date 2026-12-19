@@ -5,76 +5,360 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Tasks</title>
         <style>
-            body {
-                max-width: 900px;
-                margin: 40px auto;
-                padding: 0 20px;
-                color: #243044;
-                font: 16px system-ui, sans-serif;
+            :root {
+                --bg: #f8fafc;
+                --surface: #ffffff;
+                --border: #e2e8f0;
+                --text: #0f172a;
+                --muted: #64748b;
+                --primary: #2563eb;
+                --primary-hover: #1d4ed8;
+                --success: #16a34a;
+                --success-bg: #dcfce7;
+                --success-border: #bbf7d0;
+                --open-bg: #fef3c7;
+                --open-text: #b45309;
+                --danger: #dc2626;
+                --danger-hover: #b91c1c;
             }
 
-            h1 { margin-bottom: 8px; }
-            .muted { color: #667085; }
-            table { width: 100%; margin: 24px 0; border-collapse: collapse; }
-            th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-            th { background: #f8fafc; }
-            .actions { display: flex; align-items: center; gap: 10px; }
-            .button {
-                display: inline-block;
-                padding: 9px 13px;
+            * { box-sizing: border-box; }
+
+            body {
+                margin: 0;
+                padding: 40px 20px;
+                background: var(--bg);
+                color: var(--text);
+                font: 15px/1.5 system-ui, -apple-system, sans-serif;
+            }
+
+            .container {
+                max-width: 920px;
+                margin: 0 auto;
+            }
+
+            .header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 16px;
+                margin-bottom: 24px;
+                flex-wrap: wrap;
+            }
+
+            h1 {
+                margin: 0 0 4px;
+                font-size: 28px;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+            }
+
+            .muted { color: var(--muted); margin: 0; }
+
+            .progress-card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 20px 24px;
+                margin-bottom: 20px;
+                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            }
+
+            .progress-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                margin-bottom: 10px;
+            }
+
+            .progress-title {
+                font-weight: 600;
+                font-size: 14px;
+                color: var(--muted);
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+            }
+
+            .progress-stats {
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--text);
+            }
+
+            .progress-track {
+                height: 10px;
+                background: #e2e8f0;
+                border-radius: 999px;
+                overflow: hidden;
+            }
+
+            .progress-fill {
+                height: 100%;
+                width: 0%;
+                background: linear-gradient(90deg, #22c55e, #16a34a);
+                border-radius: 999px;
+                transition: width 0.35s ease;
+            }
+
+            .toolbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .filters {
+                display: inline-flex;
+                background: #e2e8f0;
+                padding: 4px;
+                border-radius: 8px;
+                gap: 4px;
+            }
+
+            .filter-btn {
                 border: 0;
+                background: transparent;
+                color: var(--muted);
+                padding: 6px 14px;
                 border-radius: 6px;
-                background: #2563eb;
+                font: inherit;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.15s ease;
+            }
+
+            .filter-btn.active {
+                background: var(--surface);
+                color: var(--text);
+                box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+            }
+
+            .card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            }
+
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 14px 20px; border-bottom: 1px solid var(--border); text-align: left; }
+            th {
+                background: #f8fafc;
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: var(--muted);
+            }
+            tbody tr:last-child td { border-bottom: 0; }
+            tbody tr:hover { background: #f8fafc; }
+
+            tr.is-done { background: #f0fdf4; }
+            tr.is-done:hover { background: #dcfce7; }
+            tr.is-done .task-title {
+                text-decoration: line-through;
+                color: var(--muted);
+            }
+
+            .task-title {
+                font-weight: 500;
+                color: var(--text);
+            }
+
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 4px 10px;
+                border-radius: 999px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .badge-done {
+                background: var(--success-bg);
+                color: var(--success);
+                border: 1px solid var(--success-border);
+            }
+
+            .badge-open {
+                background: var(--open-bg);
+                color: var(--open-text);
+            }
+
+            .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+            .button {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 8px 14px;
+                border: 0;
+                border-radius: 8px;
+                background: var(--primary);
                 color: white;
                 font: inherit;
+                font-size: 13px;
+                font-weight: 600;
                 text-decoration: none;
                 cursor: pointer;
+                transition: background 0.15s ease;
             }
+            .button:hover { background: var(--primary-hover); }
             .secondary { background: #475569; }
-            .danger { background: #dc2626; }
+            .secondary:hover { background: #334155; }
+            .complete-btn { background: var(--success); }
+            .complete-btn:hover { background: #15803d; }
+            .danger { background: var(--danger); }
+            .danger:hover { background: var(--danger-hover); }
+            .link-btn {
+                padding: 6px 10px;
+                border-radius: 6px;
+                color: var(--primary);
+                text-decoration: none;
+                font-size: 13px;
+                font-weight: 500;
+            }
+            .link-btn:hover { background: #eff6ff; }
             form { display: inline; }
-            a { color: #2563eb; }
+            .empty-row { text-align: center; padding: 36px 20px; color: var(--muted); }
         </style>
     </head>
     <body>
-        <h1>Tasks</h1>
-        <p class="muted">Keep track of what needs doing.</p>
-        <p><a class="button" href="/tasks/create">Add New Task</a></p>
+        <div class="container">
+            <div class="header">
+                <div>
+                    <h1>Tasks</h1>
+                    <p class="muted">Keep track of what needs doing and celebrate what's done.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    {{if .User}}
+                        <span style="font-size: 13px; color: #475569; font-weight: 500;">
+                            {{.User.Name}}
+                            <span class="badge" style="margin-left: 4px; background: {{if .User.IsAdmin}}#ede9fe; color: #6d28d9{{else}}#e2e8f0; color: #334155{{end}};">
+                                {{if .User.IsAdmin}}Admin{{else}}User{{end}}
+                            </span>
+                        </span>
+                        <form method="post" action="/logout">
+                            <button class="button secondary" type="submit">Sign out</button>
+                        </form>
+                    {{end}}
+                    <a class="button" href="/tasks/create">+ Add New Task</a>
+                </div>
+            </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Task</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {{range .Tasks}}
-                    <tr>
-                        <td>{{.Title}}</td>
-                        <td>{{if .Done}}Done{{else}}Open{{end}}</td>
-                        <td>
-                            <div class="actions">
-                                <form method="post" action="/tasks/{{.ID}}/toggle">
-                                    <button class="button secondary" type="submit">
-                                        {{if .Done}}Reopen{{else}}Complete{{end}}
-                                    </button>
-                                </form>
-                                <a href="/tasks/{{.ID}}">View</a>
-                                <a href="/tasks/{{.ID}}/edit">Edit</a>
-                                <form method="post" action="/tasks/{{.ID}}/delete">
-                                    <button class="button danger" type="submit">Delete</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                {{else}}
-                    <tr>
-                        <td colspan="3" class="muted">No tasks yet. Add one to get started.</td>
-                    </tr>
-                {{end}}
-            </tbody>
-        </table>
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span class="progress-title">Completion Progress</span>
+                    <span class="progress-stats" id="progress-stats">0 of 0 completed (0%)</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="filters" role="tablist" aria-label="Filter tasks">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="open">Open</button>
+                    <button type="button" class="filter-btn" data-filter="done">Completed</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Status</th>
+                            <th>Approval</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="task-list">
+                        {{range .Tasks}}
+                            <tr class="task-row {{if .Done}}is-done{{end}}" data-status="{{if .Done}}done{{else}}open{{end}}">
+                                <td class="task-title">{{.Title}}</td>
+                                <td>
+                                    {{if .Done}}
+                                        <span class="badge badge-done">&#10003; Completed</span>
+                                    {{else}}
+                                        <span class="badge badge-open">Open</span>
+                                    {{end}}
+                                </td>
+                                <td>
+                                    {{if eq .ApprovalStatus "approved"}}
+                                        <span class="badge badge-done">Approved</span>
+                                    {{else if eq .ApprovalStatus "rejected"}}
+                                        <span class="badge" style="background: #fee2e2; color: #dc2626;">Rejected</span>
+                                    {{else}}
+                                        <span class="badge badge-open">Pending</span>
+                                    {{end}}
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <form method="post" action="/tasks/{{.ID}}/toggle">
+                                            <button class="button {{if .Done}}secondary{{else}}complete-btn{{end}}" type="submit">
+                                                {{if .Done}}Reopen{{else}}Complete{{end}}
+                                            </button>
+                                        </form>
+                                        {{if and $.User $.User.IsAdmin}}
+                                            {{if ne .ApprovalStatus "approved"}}
+                                                <form method="post" action="/tasks/{{.ID}}/approve">
+                                                    <button class="button complete-btn" type="submit">Approve</button>
+                                                </form>
+                                            {{end}}
+                                            {{if ne .ApprovalStatus "rejected"}}
+                                                <form method="post" action="/tasks/{{.ID}}/reject">
+                                                    <button class="button danger" type="submit">Reject</button>
+                                                </form>
+                                            {{end}}
+                                        {{end}}
+                                        <a class="link-btn" href="/tasks/{{.ID}}">View</a>
+                                        <a class="link-btn" href="/tasks/{{.ID}}/edit">Edit</a>
+                                        <form method="post" action="/tasks/{{.ID}}/delete">
+                                            <button class="button danger" type="submit">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {{else}}
+                            <tr>
+                                <td colspan="4" class="empty-row">No tasks yet. Add one to get started.</td>
+                            </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const rows = Array.from(document.querySelectorAll('.task-row'));
+                const total = rows.length;
+                const done = rows.filter((r) => r.dataset.status === 'done').length;
+                const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+                document.getElementById('progress-stats').textContent =
+                    done + ' of ' + total + ' completed (' + pct + '%)';
+                document.getElementById('progress-fill').style.width = pct + '%';
+
+                const buttons = document.querySelectorAll('.filter-btn');
+                buttons.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        buttons.forEach((b) => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        const filter = btn.dataset.filter;
+                        rows.forEach((row) => {
+                            const show = filter === 'all' || row.dataset.status === filter;
+                            row.style.display = show ? '' : 'none';
+                        });
+                    });
+                });
+            })();
+        </script>
     </body>
 </html>

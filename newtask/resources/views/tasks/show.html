@@ -25,11 +25,19 @@
         </style>
     </head>
     <body>
-        <h1>{{.Task.Title}}</h1>
-        <p>Status: {{if .Task.Done}}Done{{else}}Open{{end}}</p>
-        <p>
-            <a class="button" href="/tasks/{{.Task.ID}}/edit">Edit task</a>
-            <a href="/tasks">Back to list</a>
-        </p>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <h1 style="margin: 0;">{{.Task.Title}}</h1>
+                {{if .Task.Done}}
+                    <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #dcfce7; color: #16a34a; border: 1px solid #bbf7d0;">&#10003; Completed</span>
+                {{else}}
+                    <span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #fef3c7; color: #b45309;">Open</span>
+                {{end}}
+            </div>
+            <p style="margin: 20px 0 0;">
+                <a class="button" href="/tasks/{{.Task.ID}}/edit">Edit task</a>
+                <a href="/tasks">Back to list</a>
+            </p>
+        </div>
     </body>
 </html>
