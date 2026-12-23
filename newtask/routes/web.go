@@ -7,13 +7,17 @@ import (
 
 	authhandler "app/handlers/auth"
 	"app/handlers/tasks"
+	"app/middleware"
 )
 
 func Web(route *routing.Router, cfg *config.Config) {
-	route.Get("/login", authhandler.ShowLogin).Name("login")
-	route.Post("/login", authhandler.Login)
-	route.Get("/register", authhandler.ShowRegister).Name("register")
-	route.Post("/register", authhandler.Register)
+	route.Group(func(r *routing.Router) {
+		r.Middleware(middleware.GuestOnly{})
+		r.Get("/login", authhandler.ShowLogin).Name("login")
+		r.Post("/login", authhandler.Login)
+		r.Get("/register", authhandler.ShowRegister).Name("register")
+		r.Post("/register", authhandler.Register)
+	})
 	route.Post("/logout", authhandler.Logout).Name("logout")
 
 	route.Group(func(r *routing.Router) {
@@ -28,7 +32,11 @@ func Web(route *routing.Router, cfg *config.Config) {
 		r.Post("/tasks/{task}/update", tasks.Update)
 		r.Post("/tasks/{task}/toggle", tasks.Toggle)
 		r.Post("/tasks/{task}/delete", tasks.Destroy)
-		r.Post("/tasks/{task}/approve", tasks.Approve)
-		r.Post("/tasks/{task}/reject", tasks.Reject)
+
+		r.Group(func(admin *routing.Router) {
+			admin.Middleware(middleware.RequireRole{Roles: []string{"admin"}})
+			admin.Post("/tasks/{task}/approve", tasks.Approve)
+			admin.Post("/tasks/{task}/reject", tasks.Reject)
+		})
 	})
 }
